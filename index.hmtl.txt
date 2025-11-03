@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GL Consórcios — Imóveis & Veículos</title>
+  <meta name="description" content="GL Consórcios — soluções em consórcios de imóveis e veículos. Simule parcelas, tire dúvidas com nosso robo-chat e conheça porque escolher a GL." />
+
+  <!-- Estilos simples e modernos -->
+  <style>
+    :root{
+      --bordo:#7a0f1a;        /* vermelho bordo */
+      --cinza:#f3f4f6;        /* cinza claro */
+      --text:#222;
+      --accent:#b71c2a;
+      --glass: rgba(255,255,255,0.7);
+      --card-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#ffffff 0%, var(--cinza) 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    header{
+      background:linear-gradient(90deg, rgba(122,15,26,0.95), rgba(152,22,33,0.95));
+      color:#fff;
+      padding:28px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg, #fff2f2, rgba(255,255,255,0.05));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;color:var(--bordo);box-shadow:0 4px 14px rgba(0,0,0,0.12);
+      font-size:18px;
+    }
+    nav a{ color: #fff; text-decoration:none; margin-left:14px; font-weight:600; }
+    main{max-width:1200px;margin:26px auto;padding:0 18px;}
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:center;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      border-radius:16px;padding:28px;box-shadow:var(--card-shadow);
+    }
+    h1{font-size:32px;margin:0 0 8px 0;color:var(--bordo);}
+    p.lead{margin:0 0 18px 0;color:#444}
+    .cta{
+      display:inline-block;padding:12px 18px;border-radius:10px;background:var(--bordo);color:#fff;font-weight:700;text-decoration:none;
+      box-shadow:0 8px 20px rgba(122,15,26,0.24);
+    }
+
+    /* Cards de destaque */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+    .card{background:#fff;border-radius:12px;padding:14px;box-shadow:var(--card-shadow);overflow:hidden}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .muted{color:#666;font-size:14px}
+
+    /* Simulador */
+    .simulador {background: linear-gradient(180deg, rgba(250,250,250,0.95), #fff); padding:16px; border-radius:12px; }
+    .form-row{display:flex;gap:8px;margin-bottom:10px}
+    .form-row input, .form-row select {flex:1;padding:10px;border-radius:8px;border:1px solid #e5e7eb;font-size:15px}
+    .result{background:var(--cinza);padding:12px;border-radius:8px;margin-top:10px;font-weight:700}
+
+    /* Robo chat */
+    .chat-wrap{display:flex;flex-direction:column;height:480px;border-radius:12px;background:linear-gradient(180deg,#fff,#fcfcfc);overflow:hidden}
+    .messages{flex:1;padding:12px;overflow:auto}
+    .msg{max-width:78%;padding:10px;border-radius:12px;margin-bottom:8px}
+    .msg.bot{background:var(--cinza);align-self:flex-start}
+    .msg.user{background:var(--bordo);color:#fff;align-self:flex-end}
+    .chat-input{display:flex;padding:12px;border-top:1px solid #eee}
+    .chat-input input{flex:1;padding:10px;border-radius:10px;border:1px solid #ddd}
+    .chat-input button{margin-left:8px;padding:10px 14px;border-radius:10px;background:var(--bordo);color:#fff;border:none}
+
+    /* Footer */
+    footer{margin-top:28px;padding:18px;text-align:center;color:#666;font-size:14px}
+    @media(max-width:920px){
+      .hero{grid-template-columns:1fr}
+      .hero-card{order:2}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">GL</div>
+    <div>
+      <div style="font-weight:800;font-size:18px">GL Consórcios</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.9)">Imóveis • Veículos</div>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#simulador">Simule</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#sobre">Por que GL?</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-card">
+      <h1>Realize o sonho da casa ou do carro com parcelas que cabem no seu bolso.</h1>
+      <p class="lead">GL Consórcios oferece planos flexíveis, transparência e atendimento humano com suporte 24/7 — confira o simulador e fale com nosso robo-chat.</p>
+      <a class="cta" href="#simulador">Simule agora</a>
+
+      <div class="grid" style="margin-top:18px">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1560184897-6b0f8b87ab2b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8c4a7d4f3b2d7e8f0c1f2a6b3e9b4f1a" alt="Casa luxo">
+          <h3 style="margin:10px 0 6px 0">Consórcio Imóvel</h3>
+          <div class="muted">Planos sob medida para adquirir seu imóvel sem juros embutidos.</div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ef2a4b23a3a2c8f9c6d9c1b4a2e4d2f8" alt="Carro de luxo">
+          <h3 style="margin:10px 0 6px 0">Consórcio Veículo</h3>
+          <div class="muted">Crie um plano para conquistar seu veículo sem pagar juros altos.</div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5b7f9c015a3b1d6b9f3c2e1b4d8a7c3f" alt="Atendimento">
+          <h3 style="margin:10px 0 6px 0">Atendimento</h3>
+          <div class="muted">Suporte dedicado, transparente e disponível sempre que você precisar.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Painel direito: Simulador + Chat -->
+    <aside style="display:flex;flex-direction:column;gap:16px">
+      <div class="hero-card simulador" id="simulador">
+        <h3 style="margin-top:0;color:var(--bordo)">Simulador de Parcelas</h3>
+        <div class="muted" style="margin-bottom:8px">Escolha o tipo e veja uma estimativa rápida.</div>
+
+        <div>
+          <div class="form-row">
+            <select id="tipo">
+              <option value="imovel">Imóvel</option>
+              <option value="veiculo">Veículo</option>
+            </select>
+            <input id="valor" type="number" placeholder="Valor desejado (R$)" min="1000" value="250000" />
+          </div>
+
+          <div class="form-row">
+            <input id="parcelas" type="number" placeholder="Número de parcelas" min="6" value="120" />
+            <input id="taxa" type="number" placeholder="Taxa admin anual (%)" min="0" step="0.1" value="1.5" />
+          </div>
+
+          <button onclick="calcular()" class="cta" style="display:block;margin-top:6px;width:100%;">Calcular Parcela</button>
+
+          <div id="resultado" class="result" role="status" aria-live="polite">
+            Parcela estimada: —
+          </div>
+
+          <small class="muted" style="display:block;margin-top:8px">Observação: Simulação rápida. Valores reais dependem do plano e do edital do grupo.</small>
+        </div>
+      </div>
+
+      <div class="hero-card chat-wrap" id="chat">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <div style="width:44px;height:44px;border-radius:10px;background:var(--cinza);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--bordo)">🤖</div>
+          <div>
+            <div style="font-weight:800">Robo-GL</div>
+            <div class="muted" style="font-size:13px">Respostas rápidas e links úteis. Para atendimento humano, digite "atendente".</div>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="msg bot">Olá! Eu sou o Robo-GL — posso ajudar a simular, explicar taxas, ou conectar com um atendente. Pergunte algo!</div>
+        </div>
+
+        <div class="chat-input">
+          <input id="chatInput" placeholder="Escreva sua pergunta (ex.: como funciona o consórcio?)" />
+          <button onclick="sendChat()">Enviar</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="portfolio" style="margin-top:28px">
+    <h2 style="color:var(--bordo)">Portfólio — imóveis & veículos</h2>
+    <p class="muted">Algumas imagens e inspirações de clientes que realizaram sonhos com a GL.</p>
+
+    <div class="grid" style="margin-top:12px">
+      <div class="card"><img src="https://images.unsplash.com/photo-1505691723518-36a5b9b6a2a8?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f2a3d6a1b2c3d4e5f6a7b8c9d0e1f2a" alt="Casa moderna"><h4 style="margin:8px 0 0 0">Casa entregue</h4><div class="muted">Cliente A — projeto residencial.</div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b3a4c5d6e7f8g9h0i1j2k3l4m5n6o7p" alt="Carro premium"><h4 style="margin:8px 0 0 0">Carro entregue</h4><div class="muted">Cliente B — veículo premium.</div></div>
+    </div>
+  </section>
+
+  <section id="sobre" style="margin-top:28px">
+    <h2 style="color:var(--bordo)">Por que escolher a GL Consórcios?</h2>
+    <div class="card" style="margin-top:12px">
+      <p><strong>Transparência:</strong> Apresentamos condições claras e detalhadas do grupo antes da adesão. Sem surpresas.</p>
+      <p><strong>Atendimento:</strong> Suporte humano e robo-chat 24/7 para dúvidas rápidas e agendamento com especialistas.</p>
+      <p><strong>Flexibilidade:</strong> Planos pensados para diferentes perfis — desde quem quer imóvel até quem prefere veículos.</p>
+      <p><strong>Segurança:</strong> Processos documentados, parcerias com administradoras reconhecidas e suporte jurídico quando necessário.</p>
+    </div>
+  </section>
+
+  <section id="contato" style="margin-top:28px">
+    <h2 style="color:var(--bordo)">Fale conosco</h2>
+    <div class="grid" style="margin-top:12px">
+      <div class="card">
+        <h4>Escritório</h4>
+        <p class="muted">Rua Exemplo, 100 — Centro<br/>Atendimento: seg-sex 9h–18h</p>
+        <p style="font-weight:700">Telefone: (11) 4000-0000<br/>Email: contato@glconsorcios.com.br</p>
+      </div>
+
+      <div class="card">
+        <h4>Formulário rápido</h4>
+        <p class="muted">Deixe seu contato e um consultor entrará em contato.</p>
+        <input type="text" placeholder="Nome" style="width:100%;padding:10px;border-radius:8px;border:1px solid #eee;margin-bottom:8px" />
+        <input type="tel" placeholder="Telefone" style="width:100%;padding:10px;border-radius:8px;border:1px solid #eee;margin-bottom:8px" />
+        <button class="cta" style="width:100%">Quero ser contactado</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="ano"></span> GL Consórcios — Todos os direitos reservados.
+  </footer>
+</main>
+
+<script>
+  // Atualiza ano no rodapé
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // Simulador simples (estimativa)
+  function calcular(){
+    const valor = Number(document.getElementById('valor').value) || 0;
+    const parcelas = Number(document.getElementById('parcelas').value) || 1;
+    const taxaAnual = Number(document.getElementById('taxa').value) || 0;
+
+    // Lógica: consórcio costuma não ter juros, mas tem taxa de administração.
+    // Convertendo taxa anual para taxa proporcional ao período (estimativa):
+    const taxaMensal = (Math.pow(1 + taxaAnual/100, 1/12) - 1); // approx monthly
+    const totalComTaxa = valor * (1 + taxaMensal * parcelas); // simplificação
+    const parcela = totalComTaxa / parcelas;
+
+    document.getElementById('resultado').textContent = 'Parcela estimada: R$ ' + parcela.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+
+  // Chat - robo simples com respostas baseadas em palavras-chave
+  const messagesEl = document.getElementById('messages');
+
+  function pushMessage(text, who='bot'){
+    const d = document.createElement('div');
+    d.className = 'msg ' + (who === 'bot' ? 'bot' : 'user');
+    d.textContent = text;
+    messagesEl.appendChild(d);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function sendChat(){
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if(!text) return;
+    pushMessage(text, 'user');
+    input.value = '';
+    handleBot(text.toLowerCase());
+  }
+
+  function handleBot(text){
+    // respostas rápidas
+    setTimeout(() => {
+      if(text.includes('simul') || text.includes('parcela') || text.includes('como calcular')){
+        pushMessage('Para simular, use o formulário à esquerda — informe valor, número de parcelas e taxa de administração. Quer que eu faça uma simulação com R$ 100.000 em 60 parcelas?');
+        return;
+      }
+      if(text.includes('taxa') || text.includes('admin')){
+        pushMessage('A taxa de administração é cobrada para gestão do grupo. No nosso simulador colocamos um campo de taxa anual para estimativa. Deseja um exemplo prático?');
+        return;
+      }
+      if(text.includes('atendente') || text.includes('humano')){
+        pushMessage('Vou te conectar com um atendente. Por favor informe nome e melhor horário para contato.');
+        return;
+      }
+      if(text.includes('documentos') || text.includes('contrato')){
+        pushMessage('Posso enviar a lista de documentos e o modelo de contrato por e-mail. Me informe seu e-mail ou peça "enviar documentos".');
+        return;
+      }
+      if(text.includes('obrigado') || text.includes('valeu')){
+        pushMessage('Por nada! Se precisar, estou aqui. 🙂');
+        return;
+      }
+      // Fallback: respostas estilo FAQ
+      pushMessage('Desculpe, não entendi exatamente. Posso: 1) simular parcelas 2) explicar taxa de administração 3) conectar com atendente. Digite 1, 2 ou 3 para escolher.');
+    }, 700);
+  }
+
+  // Permite clicar exemplo de simulação via link (ex.: resposta do robo)
+  // (Se desejar, o botão do simulador já chama a função calcular())
+</script>
+
+</body>
+</html>
